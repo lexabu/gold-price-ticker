@@ -4,9 +4,9 @@ A Shopify app that displays live gold prices to merchants.
 
 ## Tech Stack
 
-- **Framework**: Shopify Remix App Template
-- **Database**: Prisma with SQLite (dev) / PostgreSQL (prod)
-- **UI**: Polaris components
+- **Framework**: Shopify React Router 7 app template (`@shopify/shopify-app-react-router`)
+- **Database**: Prisma with SQLite (`prisma/schema.prisma`)
+- **UI**: Polaris web components (`<s-page>` etc.)
 - **API**: Shopify Admin API
 
 ## Available Agent Teams
@@ -20,7 +20,7 @@ This project supports Claude Code agent teams for complex tasks. Available agent
 | `shopify-expert` | Shopify/Hydrogen specialist | App config, extensions, GraphQL queries |
 | `react-expert` | React specialist | UI components, hooks, state management |
 | `typescript-expert` | TypeScript specialist | Complex types, generics, type safety |
-| `tester` | Jest unit test specialist | Unit tests, coverage |
+| `tester` | Unit test specialist | Unit tests, coverage |
 | `playwright-expert` | E2E test specialist | Browser automation, E2E flows |
 | `reviewer` | Code review | Quality, security, standards compliance |
 | `dependency-expert` | Package upgrades | Dependency updates, changelogs |
@@ -40,13 +40,13 @@ and shopify-expert to implement it.
 ```
 gold-price-ticker/
 ├── app/
-│   ├── routes/          # Remix routes
+│   ├── routes/          # React Router routes
 │   ├── components/      # React components
 │   └── lib/             # Utilities
 ├── extensions/          # Shopify extensions
 ├── prisma/              # Database schema
 └── .claude/
-    ├── agents/          # Agent definitions (symlinked to global)
+    ├── agents/          # Agent definitions (symlink to ../../project-context/agents)
     └── skills/          # Project-specific skills
 ```
 
@@ -74,8 +74,8 @@ SHOPIFY_API_KEY=<key>
 SHOPIFY_API_SECRET=<secret>
 SCOPES=<scopes>
 HOST=<ngrok-or-production-url>
-DATABASE_URL=<sqlite-dev-or-postgres-prod-url>
-OPENAI_API_KEY=<key>              # AI product recommendations
+GOLD_API_KEY=<key>                # optional: GoldAPI fallback when SwissQuote fails
+OPENAI_API_KEY=<key>              # optional: AI product recommendations
 ```
 
 ## Pre-Commit Checklist
