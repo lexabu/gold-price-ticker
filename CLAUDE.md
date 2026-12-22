@@ -65,6 +65,8 @@ npm run test:e2e:ui      # playwright test --ui
 npm run test:e2e:debug   # playwright test --debug
 ```
 
+No unit test runner is set up; tests are Playwright E2E only.
+
 ## Environment Variables
 
 Required in `.env` (dev) and production host:
@@ -73,7 +75,7 @@ Required in `.env` (dev) and production host:
 SHOPIFY_API_KEY=<key>
 SHOPIFY_API_SECRET=<secret>
 SCOPES=<scopes>
-HOST=<ngrok-or-production-url>
+SHOPIFY_APP_URL=<production-url>  # in dev, the CLI passes HOST and vite.config.ts copies it here
 GOLD_API_KEY=<key>                # optional: GoldAPI fallback when SwissQuote fails
 OPENAI_API_KEY=<key>              # optional: AI product recommendations
 ```
@@ -91,3 +93,4 @@ Before committing:
 - Gold prices update frequently - handle caching appropriately
 - Merchant settings stored in database
 - Extension renders in storefront via app blocks
+- The app proxy route (`app/routes/api.proxy.$.tsx`) does not verify Shopify's proxy signature yet and trusts the `shop` query parameter. Call `authenticate.public.appProxy(request)` before adding anything that reads or writes shop-specific data there.
